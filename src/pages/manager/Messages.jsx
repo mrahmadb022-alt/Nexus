@@ -8,6 +8,7 @@ import DemoBadge from '../../components/DemoBadge'
 import CampaignComposer from '../../components/manager/CampaignComposer'
 import { scheduledReminders } from '../../lib/messages'
 import { whatsappHref } from '../../lib/phone'
+import { outboundLink } from '../../lib/demo'
 import { formatStamp } from '../../utils/date'
 import { useSubmitGuard } from '../../hooks/useSubmitGuard'
 
@@ -173,7 +174,7 @@ export default function Messages() {
                       <span className="font-mono text-[11px] text-outline">{t('messages.notSent')}</span>
                       {wa && (
                         <a
-                          href={wa}
+                          {...outboundLink(wa)}
                           target="_blank"
                           rel="noopener noreferrer"
                           className="flex items-center gap-1.5 font-sans text-body-sm text-primary font-semibold hover:underline"

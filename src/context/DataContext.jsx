@@ -31,7 +31,7 @@ const INITIAL_SERVICES = [
     descKey: 'svc.haircut.desc',
     priceAgorot: 6500,
     duration: 45,
-    image: 'https://picsum.photos/seed/nexus-haircut/400/400',
+    image: '/sample/svc-haircut.jpg',
   },
   {
     id: 'svc-balayage',
@@ -39,7 +39,7 @@ const INITIAL_SERVICES = [
     descKey: 'svc.balayage.desc',
     priceAgorot: 18500,
     duration: 150,
-    image: 'https://picsum.photos/seed/nexus-balayage/400/400',
+    image: '/sample/svc-balayage.jpg',
   },
   {
     id: 'svc-treatment',
@@ -47,7 +47,7 @@ const INITIAL_SERVICES = [
     descKey: 'svc.treatment.desc',
     priceAgorot: 4500,
     duration: 30,
-    image: 'https://picsum.photos/seed/nexus-treatment/400/400',
+    image: '/sample/svc-treatment.jpg',
   },
   {
     id: 'svc-bridal',
@@ -55,7 +55,7 @@ const INITIAL_SERVICES = [
     descKey: 'svc.bridal.desc',
     priceAgorot: 22000,
     duration: 90,
-    image: 'https://picsum.photos/seed/nexus-bridal/400/400',
+    image: '/sample/svc-bridal.jpg',
   },
   {
     id: 'svc-beard',
@@ -63,7 +63,7 @@ const INITIAL_SERVICES = [
     descKey: 'svc.beard.desc',
     priceAgorot: 3500,
     duration: 20,
-    image: 'https://picsum.photos/seed/nexus-beard/400/400',
+    image: '/sample/svc-beard.jpg',
   },
   {
     id: 'svc-manicure',
@@ -71,7 +71,7 @@ const INITIAL_SERVICES = [
     descKey: 'svc.manicure.desc',
     priceAgorot: 5500,
     duration: 40,
-    image: 'https://picsum.photos/seed/nexus-manicure/400/400',
+    image: '/sample/svc-manicure.jpg',
   },
 ]
 
@@ -83,12 +83,12 @@ export const STAFF = [
 ]
 
 const INITIAL_GALLERY = [
-  { id: 'g1', url: 'https://picsum.photos/seed/nexus-gallery-1/500/500' },
-  { id: 'g2', url: 'https://picsum.photos/seed/nexus-gallery-2/500/500' },
-  { id: 'g3', url: 'https://picsum.photos/seed/nexus-gallery-3/500/500' },
-  { id: 'g4', url: 'https://picsum.photos/seed/nexus-gallery-4/500/500' },
-  { id: 'g5', url: 'https://picsum.photos/seed/nexus-gallery-5/500/500' },
-  { id: 'g6', url: 'https://picsum.photos/seed/nexus-gallery-6/500/500' },
+  { id: 'g1', url: '/sample/gallery-1.jpg' },
+  { id: 'g2', url: '/sample/gallery-2.jpg' },
+  { id: 'g3', url: '/sample/gallery-3.jpg' },
+  { id: 'g4', url: '/sample/gallery-4.jpg' },
+  { id: 'g5', url: '/sample/gallery-5.jpg' },
+  { id: 'g6', url: '/sample/gallery-6.jpg' },
 ]
 
 const initialReviews = () => [
@@ -139,7 +139,7 @@ const initialAppointments = () => [
     clientId: MOCK_CLIENT_ID,
     clientName: 'You',
     initials: 'YO',
-    clientPhone: '054-123-4567',
+    clientPhone: '050-000-0001',
     clientEmail: 'you@example.com',
     serviceId: 'svc-haircut',
     staffId: 'staff-sarah',
@@ -152,7 +152,7 @@ const initialAppointments = () => [
     clientId: MOCK_CLIENT_ID,
     clientName: 'You',
     initials: 'YO',
-    clientPhone: '054-123-4567',
+    clientPhone: '050-000-0001',
     clientEmail: 'you@example.com',
     serviceId: 'svc-treatment',
     staffId: 'staff-elena',
@@ -165,7 +165,7 @@ const initialAppointments = () => [
     clientId: 'c-marcus',
     clientName: 'Marcus Johnson',
     initials: 'MJ',
-    clientPhone: '0527654321',
+    clientPhone: '0500000002',
     clientEmail: 'marcus.johnson@example.com',
     serviceId: 'svc-haircut',
     staffId: 'staff-marcus',
@@ -178,7 +178,7 @@ const initialAppointments = () => [
     clientId: 'c-emma',
     clientName: 'Emma Lawson',
     initials: 'EL',
-    clientPhone: '+972 50-555-1234',
+    clientPhone: '+972 50-000-0003',
     clientEmail: 'emma.lawson@example.com',
     serviceId: 'svc-balayage',
     staffId: 'staff-david',
@@ -191,7 +191,7 @@ const initialAppointments = () => [
     clientId: 'c-tom',
     clientName: 'Tom Richards',
     initials: 'TR',
-    clientPhone: '+972541112233',
+    clientPhone: '+972500000004',
     clientEmail: 'tom.richards@example.com',
     serviceId: 'svc-beard',
     staffId: 'staff-marcus',
@@ -231,7 +231,7 @@ const initialWaitlist = () => [
     id: 'w1',
     clientId: 'c-amanda',
     clientName: 'Amanda Lee',
-    clientPhone: '053 444 5566',
+    clientPhone: '050 000 0005',
     date: iso(2),
     note: 'Any cut before 4PM',
     createdAt: Date.now() - 10 * 60000,
@@ -240,7 +240,7 @@ const initialWaitlist = () => [
     id: 'w2',
     clientId: 'c-david2',
     clientName: 'David Chen',
-    clientPhone: '058-777-8899',
+    clientPhone: '050-000-0006',
     date: iso(1),
     note: 'Color touch-up (urgent)',
     createdAt: Date.now() - 60 * 60000,
@@ -259,11 +259,11 @@ const DEFAULT_PER_DAY_HOURS = {
 
 const DEFAULT_BUSINESS_SETTINGS = {
   name: 'Nexus Salon - Main St',
-  email: 'hello@nexusbooking.com',
-  phone: '03-555-1234',
-  address: 'Herzl St 12, Floor 2\nTel Aviv-Yafo',
+  email: 'hello@example.com',
+  phone: '03-000-0000',
+  address: 'Sample St 1, Floor 2\nTel Aviv-Yafo',
   timezone: 'Asia/Jerusalem',
-  heroBackground: 'https://picsum.photos/seed/nexus-hero-bg/1600/900',
+  heroBackground: '/sample/hero.jpg',
   logoUrl: null,
   about: null,
   theme: 'classic',

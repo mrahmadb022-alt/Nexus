@@ -45,7 +45,7 @@ const contact = {
     'contact.call': 'Call',
     'contact.whatsapp': 'WhatsApp',
     'contact.salon': 'Contact the salon',
-    'contact.invalidPhone': "This number can't be dialed. Use an Israeli number like 054-123-4567.",
+    'contact.invalidPhone': "This number can't be dialed. Use an Israeli number like 050-000-0000.",
     'msg.confirmation': 'Hi {name}, your booking at {business} is confirmed: {service} on {date} at {time}.',
     'msg.clientToBusiness': 'Hi {business}, this is {name} about my {service} booking on {date} at {time}.',
   },
@@ -55,7 +55,7 @@ const contact = {
     'contact.call': 'חיוג',
     'contact.whatsapp': 'WhatsApp',
     'contact.salon': 'יצירת קשר עם הסטודיו',
-    'contact.invalidPhone': 'לא ניתן לחייג למספר הזה. יש להזין מספר ישראלי, למשל 054-123-4567.',
+    'contact.invalidPhone': 'לא ניתן לחייג למספר הזה. יש להזין מספר ישראלי, למשל 050-000-0000.',
     'msg.confirmation': 'היי {name}, התור שלך אצל {business} אושר: {service} ב{date} בשעה {time}.',
     'msg.clientToBusiness': 'היי {business}, כאן {name} לגבי התור שלי ל{service} ב{date} בשעה {time}.',
   },
@@ -65,7 +65,7 @@ const contact = {
     'contact.call': 'اتصال',
     'contact.whatsapp': 'WhatsApp',
     'contact.salon': 'تواصل مع الصالون',
-    'contact.invalidPhone': 'لا يمكن الاتصال بهذا الرقم. استخدم رقماً إسرائيلياً مثل 054-123-4567.',
+    'contact.invalidPhone': 'لا يمكن الاتصال بهذا الرقم. استخدم رقماً إسرائيلياً مثل 050-000-0000.',
     'msg.confirmation': 'مرحباً {name}، تم تأكيد حجزك لدى {business}: {service} يوم {date} الساعة {time}.',
     'msg.clientToBusiness': 'مرحباً {business}، معك {name} بخصوص حجزي لـ{service} يوم {date} الساعة {time}.',
   },
@@ -609,7 +609,50 @@ const staff = {
   },
 }
 
-const GROUPS = [general, contact, finance, messaging, calendar, receipts, marketing, staff]
+// Public demo mode (lib/demo.js, components/DemoBar.jsx).
+const demoMode = {
+  en: {
+    'demoMode.label': 'Demo, sample data',
+    'demoMode.bar': 'Demo controls',
+    'demoMode.views': 'View',
+    'demoMode.client': 'Client',
+    'demoMode.owner': 'Owner',
+    'demoMode.reset': 'Reset demo',
+    'demoMode.resetDone': 'Demo reset to the sample data.',
+    'demoMode.outbound': 'Turned off in this demo: no messages, calls or calendar links leave this page.',
+    'demoMode.download': 'Downloads work when you open the demo in full screen.',
+    'demoMode.print': 'Printing works when you open the demo in full screen.',
+    'demoMode.storage': 'In this demo, your changes stay in this browser tab only and disappear when you close it.',
+  },
+  he: {
+    'demoMode.label': 'הדגמה, נתונים לדוגמה',
+    'demoMode.bar': 'פקדי ההדגמה',
+    'demoMode.views': 'תצוגה',
+    'demoMode.client': 'לקוח',
+    'demoMode.owner': 'בעל העסק',
+    'demoMode.reset': 'איפוס ההדגמה',
+    'demoMode.resetDone': 'ההדגמה אופסה לנתונים לדוגמה.',
+    'demoMode.outbound': 'כבוי בהדגמה: הודעות, שיחות וקישורי יומן לא יוצאים מהדף הזה.',
+    'demoMode.download': 'הורדות עובדות כשפותחים את ההדגמה במסך מלא.',
+    'demoMode.print': 'הדפסה עובדת כשפותחים את ההדגמה במסך מלא.',
+    'demoMode.storage': 'בהדגמה הזו השינויים נשמרים רק בלשונית הזו ונמחקים כשסוגרים אותה.',
+  },
+  ar: {
+    'demoMode.label': 'عرض تجريبي، بيانات نموذجية',
+    'demoMode.bar': 'أدوات العرض التجريبي',
+    'demoMode.views': 'العرض',
+    'demoMode.client': 'العميل',
+    'demoMode.owner': 'صاحب العمل',
+    'demoMode.reset': 'إعادة ضبط العرض',
+    'demoMode.resetDone': 'أُعيد العرض إلى البيانات النموذجية.',
+    'demoMode.outbound': 'معطّل في هذا العرض: لا تخرج أي رسائل أو مكالمات أو روابط تقويم من هذه الصفحة.',
+    'demoMode.download': 'التنزيلات تعمل عند فتح العرض بملء الشاشة.',
+    'demoMode.print': 'الطباعة تعمل عند فتح العرض بملء الشاشة.',
+    'demoMode.storage': 'في هذا العرض تبقى تغييراتك في علامة التبويب هذه فقط وتختفي عند إغلاقها.',
+  },
+}
+
+const GROUPS = [general, contact, finance, messaging, calendar, receipts, marketing, staff, demoMode]
 
 export const featureTranslations = Object.fromEntries(
   ['en', 'he', 'ar'].map((lang) => [lang, Object.assign({}, ...GROUPS.map((g) => g[lang]))]),

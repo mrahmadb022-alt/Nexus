@@ -3,6 +3,7 @@ import { useLanguage } from '../context/LanguageContext'
 import { useData } from '../context/DataContext'
 import { buildCalendar, googleCalendarUrl } from '../lib/ics'
 import { downloadFile } from '../lib/download'
+import { outboundLink } from '../lib/demo'
 import { useCalendarEvent } from '../hooks/useCalendarEvent'
 
 // "Add to calendar" (.ics download, works with Apple/Outlook/most phones) + a Google Calendar
@@ -27,7 +28,7 @@ export default function CalendarActions({ appointment, audience = 'client' }) {
         <CalendarPlus size={14} /> {t('calendar.add')}
       </button>
       <a
-        href={googleCalendarUrl(event)}
+        {...outboundLink(googleCalendarUrl(event))}
         target="_blank"
         rel="noopener noreferrer"
         className="flex items-center gap-1.5 font-sans text-body-sm text-primary hover:underline"

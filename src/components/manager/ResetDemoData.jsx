@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { RotateCcw } from 'lucide-react'
 import { useLanguage } from '../../context/LanguageContext'
 import { useData } from '../../context/DataContext'
+import { IS_DEMO } from '../../lib/demo'
 
 // Data is saved in this browser (lib/persistence.js). This puts everything back to the demo seed.
 // The confirmation is inline rather than window.confirm so it's translated and styled like the app.
@@ -25,7 +26,7 @@ export default function ResetDemoData({ onReset }) {
         <RotateCcw size={20} />
         {t('demoData.title')}
       </h2>
-      <p className="font-sans text-body-sm text-on-surface-variant mb-5">{t('demoData.subtitle')}</p>
+      <p className="font-sans text-body-sm text-on-surface-variant mb-5">{t(IS_DEMO ? 'demoMode.storage' : 'demoData.subtitle')}</p>
       {confirming ? (
         <div role="alertdialog" aria-labelledby="reset-demo-warning" className="rounded-md border border-error/40 bg-error-container/40 p-4 flex flex-col gap-3">
           <p id="reset-demo-warning" className="font-sans text-body-sm text-on-surface">

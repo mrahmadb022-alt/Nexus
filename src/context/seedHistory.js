@@ -16,14 +16,14 @@ function mulberry32(seed) {
 }
 
 const CLIENTS = [
-  { clientId: 'c-noa', clientName: 'Noa Levi', initials: 'NL', clientPhone: '054-318-2290', marketingConsent: true },
-  { clientId: 'c-maya', clientName: 'Maya Cohen', initials: 'MC', clientPhone: '052-447-1180', marketingConsent: true },
-  { clientId: 'c-yael', clientName: 'Yael Mizrahi', initials: 'YM', clientPhone: '+972 50-662-0193', marketingConsent: false },
-  { clientId: 'c-rana', clientName: 'Rana Haddad', initials: 'RH', clientPhone: '0538824415', marketingConsent: true },
-  { clientId: 'c-shira', clientName: 'Shira Peretz', initials: 'SP', clientPhone: '058-120-7734', marketingConsent: false },
-  { clientId: 'c-lina', clientName: 'Lina Khoury', initials: 'LK', clientPhone: '054-900-3321', marketingConsent: true },
-  { clientId: 'c-tamar', clientName: 'Tamar Avraham', initials: 'TA', clientPhone: '050-733-5508', marketingConsent: false },
-  { clientId: 'c-dana', clientName: 'Dana Friedman', initials: 'DF', clientPhone: '052-288-6645', marketingConsent: true },
+  { clientId: 'c-noa', clientName: 'Noa Levi', initials: 'NL', clientPhone: '050-000-0011', marketingConsent: true },
+  { clientId: 'c-maya', clientName: 'Maya Cohen', initials: 'MC', clientPhone: '050-000-0012', marketingConsent: true },
+  { clientId: 'c-yael', clientName: 'Yael Mizrahi', initials: 'YM', clientPhone: '+972 50-000-0013', marketingConsent: false },
+  { clientId: 'c-rana', clientName: 'Rana Haddad', initials: 'RH', clientPhone: '0500000014', marketingConsent: true },
+  { clientId: 'c-shira', clientName: 'Shira Peretz', initials: 'SP', clientPhone: '050-000-0015', marketingConsent: false },
+  { clientId: 'c-lina', clientName: 'Lina Khoury', initials: 'LK', clientPhone: '050-000-0016', marketingConsent: true },
+  { clientId: 'c-tamar', clientName: 'Tamar Avraham', initials: 'TA', clientPhone: '050-000-0017', marketingConsent: false },
+  { clientId: 'c-dana', clientName: 'Dana Friedman', initials: 'DF', clientPhone: '050-000-0018', marketingConsent: true },
 ]
 
 const METHODS = ['cash', 'bit', 'bit', 'card', 'card', 'transfer']

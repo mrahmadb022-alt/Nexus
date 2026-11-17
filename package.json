@@ -9,9 +9,15 @@
     "lint": "oxlint",
     "preview": "vite preview",
     "test": "vitest run",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "build:demo": "vite build --mode demo && node scripts/build-demo-output.mjs",
+    "test:demo": "playwright test --config playwright.demo.config.js"
   },
   "dependencies": {
+    "@fontsource/jetbrains-mono": "5.3.0",
+    "@fontsource/manrope": "5.3.0",
+    "@fontsource/noto-kufi-arabic": "5.3.0",
+    "@fontsource/noto-sans-hebrew": "5.3.0",
     "fflate": "^0.8.3",
     "lucide-react": "^1.28.0",
     "react": "^19.2.8",

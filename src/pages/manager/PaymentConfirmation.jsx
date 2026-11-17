@@ -6,6 +6,7 @@ import { formatConfirmationNumber } from '../../lib/receipts'
 import { formatShekels } from '../../lib/money'
 import { formatDateFull, formatStamp } from '../../utils/date'
 import DemoBadge from '../../components/DemoBadge'
+import { IS_DEMO, demoNotice, isFramed } from '../../lib/demo'
 
 // Printable demo payment confirmation. The "not a tax document" notice is part of the printed
 // page itself (not just the screen chrome), so it can't be cropped off a printout.
@@ -33,7 +34,7 @@ export default function PaymentConfirmation() {
             <ArrowLeft size={18} className={isRtl ? 'rtl-mirror' : ''} />
             {t('Back')}
           </Link>
-          <button type="button" onClick={() => window.print()} className="btn-primary px-4 py-2 text-sm flex items-center gap-2">
+          <button type="button" onClick={() => (IS_DEMO && isFramed() ? demoNotice('print') : window.print())} className="btn-primary px-4 py-2 text-sm flex items-center gap-2">
             <Printer size={16} />
             {t('receipt.print')}
           </button>

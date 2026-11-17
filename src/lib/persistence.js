@@ -3,6 +3,8 @@
 // instead of half-loaded. Every storage access is wrapped: private windows, blocked site data and
 // full quotas throw, and the app must still work (it falls back to the demo seed).
 
+import { appStorage } from './demo'
+
 export const STORAGE_KEY = 'nexus-booking:data'
 export const STORAGE_VERSION = 1
 
@@ -29,13 +31,8 @@ export const PERSISTED_KEYS = [
   'marketingConsents',
 ]
 
-const defaultStorage = () => {
-  try {
-    return globalThis.localStorage ?? null
-  } catch {
-    return null
-  }
-}
+// localStorage normally; sessionStorage (this tab only) in the public demo, see lib/demo.js.
+const defaultStorage = () => appStorage()
 
 const isPlainObject = (v) => v !== null && typeof v === 'object' && !Array.isArray(v)
 
