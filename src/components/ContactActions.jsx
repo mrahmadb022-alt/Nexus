@@ -5,15 +5,16 @@ import { telHref, whatsappHref } from '../lib/phone'
 import { outboundLink } from '../lib/demo'
 
 // Call (tel:) + WhatsApp (wa.me with prefilled text) as plain links, never wrapped in a button.
+// `whatsapp` is a separate WhatsApp number when the business has one; it defaults to `phone`.
 // Renders nothing when the Contact feature is off; with an unusable number, the full variant
 // explains why instead of offering a link that would dial garbage.
-export default function ContactActions({ phone, message, variant = 'full' }) {
+export default function ContactActions({ phone, whatsapp, message, variant = 'full' }) {
   const { t } = useLanguage()
   const { isFeatureOn } = useData()
   if (!isFeatureOn('contact')) return null
 
   const tel = telHref(phone)
-  const wa = whatsappHref(phone, message)
+  const wa = whatsappHref(whatsapp || phone, message)
 
   if (!tel) {
     if (variant !== 'full' || !phone) return null

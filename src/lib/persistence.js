@@ -62,12 +62,15 @@ function mergeWithSeed(stored, seed) {
   return state
 }
 
+// `key` defaults to the main app's key; a business demo (lib/tenant.js) passes its own, so two
+// demos on the same site never read each other's data.
+
 // Returns { state, source }: source is 'stored' when a valid save was loaded, 'seed' when there
 // was none (or storage is unavailable) and 'corrupt' when something was there but unusable.
-export function loadState(seed, storage = defaultStorage()) {
+export function loadState(seed, storage = defaultStorage(), key = STORAGE_KEY) {
   let raw
   try {
-    raw = storage?.getItem(STORAGE_KEY) ?? null
+    raw = storage?.getItem(key) ?? null
   } catch {
     return { state: seed, source: 'seed' }
   }
@@ -85,21 +88,21 @@ export function loadState(seed, storage = defaultStorage()) {
 
 // Returns true when the write went through. A failure (quota, blocked storage) is not fatal:
 // the app keeps running from memory, it just won't survive a reload.
-export function saveState(state, storage = defaultStorage()) {
+export function saveState(state, storage = defaultStorage(), key = STORAGE_KEY) {
   if (!storage) return false
   try {
     const data = Object.fromEntries(PERSISTED_KEYS.map((key) => [key, state[key]]))
-    storage.setItem(STORAGE_KEY, JSON.stringify({ version: STORAGE_VERSION, savedAt: Date.now(), data }))
+    storage.setItem(key, JSON.stringify({ version: STORAGE_VERSION, savedAt: Date.now(), data }))
     return true
   } catch {
     return false
   }
 }
 
-export function clearState(storage = defaultStorage()) {
+export function clearState(storage = defaultStorage(), key = STORAGE_KEY) {
   if (!storage) return false
   try {
-    storage.removeItem(STORAGE_KEY)
+    storage.removeItem(key)
     return true
   } catch {
     return false

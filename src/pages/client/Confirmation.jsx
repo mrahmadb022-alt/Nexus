@@ -13,7 +13,7 @@ import MarketingConsent from '../../components/client/MarketingConsent'
 export default function Confirmation() {
   const { t, lang, isRtl } = useLanguage()
   const navigate = useNavigate()
-  const { draft, getStaffById, confirmDraftBooking, resetDraft, businessSettings, services, setDraftMarketingConsent, isFeatureOn } = useData()
+  const { draft, getStaffById, confirmDraftBooking, resetDraft, businessSettings, services, setDraftMarketingConsent, isFeatureOn, staffList } = useData()
   const [confirmed, setConfirmed] = useState(null)
   const [slotTaken, setSlotTaken] = useState(false)
   const [submitting, guard] = useSubmitGuard()
@@ -91,9 +91,11 @@ export default function Confirmation() {
           </h1>
           <div className="bg-surface-container-lowest rounded-2xl p-6 shadow-card-client border border-surface-variant flex flex-col gap-8">
             <div className="flex flex-col md:flex-row gap-6 md:items-start">
-              <div className="w-full md:w-32 h-32 rounded-xl overflow-hidden shrink-0 shadow-sm bg-surface-container flex items-center justify-center">
-                {service.image && <img src={service.image} alt="" className="w-full h-full object-cover" />}
-              </div>
+              {service.image && (
+                <div className="w-full md:w-32 h-32 rounded-xl overflow-hidden shrink-0 shadow-sm bg-surface-container flex items-center justify-center">
+                  <img src={service.image} alt="" className="w-full h-full object-cover" />
+                </div>
+              )}
               <div className="flex-grow flex flex-col gap-4">
                 <div>
                   <h3 className="font-sans text-headline-md text-on-background">{serviceName(service, t)}</h3>
@@ -102,7 +104,7 @@ export default function Confirmation() {
                       {t('with')} {staff.name}
                     </p>
                   ) : (
-                    isFeatureOn('staffAvailability') && (
+                    isFeatureOn('staffAvailability') && staffList.length > 0 && (
                       <p className="font-sans text-body-sm text-on-surface-variant mt-1">{t('staff.anyAssigned')}</p>
                     )
                   )}

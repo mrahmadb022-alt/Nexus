@@ -10,9 +10,15 @@ export default function StaffSelection() {
   const navigate = useNavigate()
   const { draft, setDraftStaff, staffList, businessSettings } = useData()
 
+  const noStaff = staffList.length === 0
   useEffect(() => {
     if (!draft.serviceId) navigate('/services', { replace: true })
-  }, [draft.serviceId])
+    else if (noStaff) {
+      // Nobody to choose (reached by URL or Back): this step doesn't apply.
+      setDraftStaff(null)
+      navigate('/datetime', { replace: true })
+    }
+  }, [draft.serviceId, noStaff])
 
   return (
     <div className="bg-background text-on-background min-h-screen flex flex-col">

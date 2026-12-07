@@ -652,7 +652,30 @@ const demoMode = {
   },
 }
 
-const GROUPS = [general, contact, finance, messaging, calendar, receipts, marketing, staff, demoMode]
+// Business demos at /<slug> (src/tenants). Neutral text in place of the sample salon's copy: it
+// only describes booking, never claims anything about the business itself.
+const businessDemo = {
+  en: {
+    'tenant.welcome': 'Welcome to {name}',
+    'tenant.about': 'Book your appointment at {name} in a few steps: choose a service, pick a day and time that suit you, and confirm.',
+    'tenant.sampleLabel': 'Sample preview',
+    'tenant.sampleHint': 'The services, prices and hours shown here are sample data.',
+  },
+  he: {
+    'tenant.welcome': 'ברוכים הבאים ל{name}',
+    'tenant.about': 'קובעים תור ב{name} בכמה צעדים: בוחרים שירות, בוחרים יום ושעה שנוחים לכם ומאשרים.',
+    'tenant.sampleLabel': 'גרסה לדוגמה',
+    'tenant.sampleHint': 'השירותים, המחירים ושעות הפעילות שמוצגים כאן הם נתונים לדוגמה.',
+  },
+  ar: {
+    'tenant.welcome': 'أهلاً بكم في {name}',
+    'tenant.about': 'احجزوا موعدكم في {name} بخطوات قليلة: اختاروا الخدمة، ثم اليوم والوقت المناسبين لكم، وأكّدوا الحجز.',
+    'tenant.sampleLabel': 'نموذج تجريبي',
+    'tenant.sampleHint': 'الخدمات والأسعار وساعات العمل المعروضة هنا بيانات نموذجية.',
+  },
+}
+
+const GROUPS = [general, contact, finance, messaging, calendar, receipts, marketing, staff, demoMode, businessDemo]
 
 export const featureTranslations = Object.fromEntries(
   ['en', 'he', 'ar'].map((lang) => [lang, Object.assign({}, ...GROUPS.map((g) => g[lang]))]),

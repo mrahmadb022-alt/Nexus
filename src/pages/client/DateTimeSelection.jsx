@@ -8,14 +8,17 @@ import { useAvailability } from '../../hooks/useAvailability'
 import { hoursForDate } from '../../lib/availability'
 import StepIndicator from '../../components/client/StepIndicator'
 import { useSubmitGuard } from '../../hooks/useSubmitGuard'
-import { todayIso as todayInTz } from '../../lib/time'
+import { addDaysIso, todayIso as todayInTz } from '../../lib/time'
 
 const WEEKDAY_LETTERS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']
+// How far ahead to look for the first day with a free slot before falling back to today.
+const FIRST_DATE_SEARCH_DAYS = 60
 
 export default function DateTimeSelection() {
   const { t, lang, isRtl } = useLanguage()
   const navigate = useNavigate()
-  const { draft, setDraftDateTime, perDayHours, waitlist, joinWaitlist, businessSettings, getStaffById } = useData()
+  const { draft, setDraftDateTime, perDayHours, waitlist, joinWaitlist, businessSettings, getStaffById, staffList } = useData()
+  const hasStaff = staffList.length > 0
   const availableSlots = useAvailability()
   const chosenStaff = draft.staffId ? getStaffById(draft.staffId) : null
   const [joiningWaitlist, guardJoinWaitlist] = useSubmitGuard()
@@ -28,13 +31,26 @@ export default function DateTimeSelection() {
   // follows the business clock even on a device set to another timezone.
   const today = useMemo(() => new Date(todayInTz() + 'T00:00:00'), [])
 
-  const [viewMonth, setViewMonth] = useState(new Date(today.getFullYear(), today.getMonth(), 1))
-  const [selectedDate, setSelectedDate] = useState(draft.date || toISODate(today))
-  const [selectedTime, setSelectedTime] = useState(draft.time || null)
-
   // Per-staff, duration-aware availability: the chosen professional's own calendar, or the
   // union over everyone for "any available" (see lib/availability.js).
   const slotsFor = (isoDate) => availableSlots({ date: isoDate, serviceId: draft.serviceId, staffId: draft.staffId ?? null })
+
+  // Start on the first day with a free slot. Today may be a closed day or already past its last
+  // slot, and starting there showed "Fully booked" for a day that is simply closed.
+  const firstBookableDate = () => {
+    const start = todayInTz()
+    for (let i = 0; i < FIRST_DATE_SEARCH_DAYS; i++) {
+      const iso = addDaysIso(start, i)
+      if (slotsFor(iso).length > 0) return iso
+    }
+    return start
+  }
+  const [selectedDate, setSelectedDate] = useState(() => draft.date || firstBookableDate())
+  const [viewMonth, setViewMonth] = useState(() => {
+    const d = new Date(selectedDate + 'T00:00:00')
+    return new Date(d.getFullYear(), d.getMonth(), 1)
+  })
+  const [selectedTime, setSelectedTime] = useState(draft.time || null)
   const availableSlotsToday = slotsFor(selectedDate)
 
   const daysInMonth = new Date(viewMonth.getFullYear(), viewMonth.getMonth() + 1, 0).getDate()
@@ -82,7 +98,7 @@ export default function DateTimeSelection() {
     <div className="bg-background text-on-background min-h-screen flex flex-col">
       <header className="bg-surface flex justify-between items-center px-margin-mobile h-16 w-full max-w-container-max mx-auto sticky top-0 z-30">
         <button
-          onClick={() => navigate('/professional')}
+          onClick={() => navigate(hasStaff ? '/professional' : '/services')}
           aria-label={t('Back')}
           className="text-primary hover:bg-surface-container transition-colors p-2 -ms-2 rounded-full active:scale-95"
         >
@@ -106,9 +122,11 @@ export default function DateTimeSelection() {
           </h2>
           <p className="font-sans text-body-lg text-on-surface-variant mb-8">
             {t("Choose when you'd like your appointment.")}{' '}
-            <span className="block text-body-sm mt-1">
-              {chosenStaff ? t('staff.availabilityFor').replace('{name}', chosenStaff.name) : t('staff.availabilityAny')}
-            </span>
+            {hasStaff && (
+              <span className="block text-body-sm mt-1">
+                {chosenStaff ? t('staff.availabilityFor').replace('{name}', chosenStaff.name) : t('staff.availabilityAny')}
+              </span>
+            )}
           </p>
 
           <div className="bg-surface shadow-card-client rounded-2xl p-6 mb-8 border border-surface-variant">

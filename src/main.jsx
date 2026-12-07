@@ -24,12 +24,28 @@ import { LanguageProvider } from './context/LanguageContext'
 import { DataProvider } from './context/DataContext'
 import DemoBar from './components/DemoBar'
 import { IS_DEMO } from './lib/demo'
+import { tenantFromPathname } from './tenants'
+
+// /<slug>/… serves that business's demo (src/tenants/<slug>/) with the same app under that base
+// path. Every other URL is the regular app, exactly as before.
+const tenant = tenantFromPathname(window.location.pathname)
+if (tenant?.logoUrl) {
+  const icon = document.querySelector("link[rel='icon']")
+  if (icon) {
+    icon.removeAttribute('type')
+    icon.href = tenant.logoUrl
+  }
+}
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-    <BrowserRouter>
-      <LanguageProvider>
-        <DataProvider>
+    <BrowserRouter basename={tenant?.basePath}>
+      <LanguageProvider
+        defaultLang={tenant?.defaultLang}
+        storageKey={tenant ? `nexus_lang${tenant.langKeySuffix}` : undefined}
+        strings={tenant?.strings}
+      >
+        <DataProvider tenant={tenant}>
           {IS_DEMO && <DemoBar />}
           <App />
         </DataProvider>

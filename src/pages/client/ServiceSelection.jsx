@@ -9,7 +9,17 @@ import { formatShekels } from '../../lib/money'
 export default function ServiceSelection() {
   const { t, isRtl } = useLanguage()
   const navigate = useNavigate()
-  const { draft, setDraftService, services, businessSettings } = useData()
+  const { draft, setDraftService, setDraftStaff, services, businessSettings, staffList } = useData()
+  // No staff to choose from (a business demo whose file lists none): go straight to the time.
+  const skipStaff = staffList.length === 0
+  const handleContinue = () => {
+    if (skipStaff) {
+      setDraftStaff(null)
+      navigate('/datetime')
+    } else {
+      navigate('/professional')
+    }
+  }
 
   const selectedService = services.find((s) => s.id === draft.serviceId)
 
@@ -88,10 +98,10 @@ export default function ServiceSelection() {
               <span className="mx-2">•</span> {minutesToDuration(selectedService.duration, t)}
             </div>
             <button
-              onClick={() => navigate('/professional')}
+              onClick={handleContinue}
               className="w-full md:w-auto flex-1 md:flex-none bg-primary text-on-primary h-14 px-8 rounded-full font-sans text-body-lg font-bold flex items-center justify-center gap-2 hover:bg-primary-container transition-colors shadow-card-client-lg"
             >
-              {t('Continue to Professional')}
+              {t(skipStaff ? 'Continue to Time' : 'Continue to Professional')}
               <ArrowRight size={20} className={isRtl ? 'rtl-mirror' : ''} />
             </button>
           </div>

@@ -176,6 +176,7 @@ export default function Profile() {
                   <ContactActions
                     variant="inline"
                     phone={businessSettings.phone}
+                    whatsapp={businessSettings.whatsapp}
                     message={bookingMessage('clientToBusiness', appt)}
                   />
                 </div>

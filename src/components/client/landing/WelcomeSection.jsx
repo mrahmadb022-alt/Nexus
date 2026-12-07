@@ -8,7 +8,7 @@ import { todayIso as todayInTz } from '../../../lib/time'
 export default function WelcomeSection() {
   const { t, lang, isRtl } = useLanguage()
   const navigate = useNavigate()
-  const { businessSettings, perDayHours, appointments, clientProfile, services } = useData()
+  const { businessSettings, perDayHours, appointments, clientProfile, services, tenant } = useData()
 
   const isOpen = isBusinessOpenNow(perDayHours)
   const todayIso = todayInTz()
@@ -21,10 +21,14 @@ export default function WelcomeSection() {
     <section className="flex flex-col gap-4 px-margin-mobile">
       <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2 sm:gap-3">
         <div className="min-w-0">
+          {/* A business demo welcomes visitors to the business by name (the heading then already
+              names it) instead of the sample "Welcome back, You". */}
           <h2 className="font-sans text-display-lg-mobile text-on-background">
-            {t('Welcome back, {name}').replace('{name}', clientProfile.name || 'You')}
+            {tenant
+              ? t('tenant.welcome').replace('{name}', businessSettings.name)
+              : t('Welcome back, {name}').replace('{name}', clientProfile.name || 'You')}
           </h2>
-          <p className="font-sans text-body-sm text-on-surface-variant mt-0.5">{businessSettings.name}</p>
+          {!tenant && <p className="font-sans text-body-sm text-on-surface-variant mt-0.5">{businessSettings.name}</p>}
         </div>
         <span
           className={`self-start shrink-0 inline-flex items-center gap-1.5 px-3 py-1 rounded-full font-mono text-label-caps ${

@@ -6,7 +6,7 @@ import { useLanguage } from './LanguageContext'
 import { bookingMessageVars, renderBookingMessage } from '../lib/messages'
 import { canIssueConfirmation, nextConfirmationNumber } from '../lib/receipts'
 import { freeStaffForSlot, hasConflict } from '../lib/availability'
-import { clearState, loadState, saveState } from '../lib/persistence'
+import { clearState, loadState, saveState, STORAGE_KEY } from '../lib/persistence'
 
 const DataContext = createContext(null)
 
@@ -275,10 +275,54 @@ const DEFAULT_CLIENT_PROFILE = {
   email: '',
 }
 
+// Theme id for a business demo's own colors (lib/brandPalette.js), applied as inline variables.
+const BRAND_THEME = 'brand'
+
+// A business demo (src/tenants, lib/tenant.js) starts from its own file only: its name, logo,
+// phone, services, prices and hours. Everything the file doesn't give starts empty (no sample
+// staff, bookings, reviews, offers or photos), so nothing on the page is invented for a real
+// business. Bookings made in the demo then fill the owner's views.
+function buildTenantSeedState(tenant) {
+  return {
+    appointments: [],
+    gallery: [],
+    staffList: [],
+    services: tenant.services,
+    reviews: [],
+    announcements: [],
+    offers: [],
+    waitlist: [],
+    perDayHours: tenant.perDayHours,
+    businessSettings: {
+      name: tenant.names[tenant.defaultLang],
+      // The name in every language; shown in the current one until the owner renames the business.
+      nameI18n: tenant.names,
+      email: '',
+      phone: tenant.phone,
+      whatsapp: tenant.whatsapp,
+      address: '',
+      timezone: 'Asia/Jerusalem',
+      heroBackground: null,
+      logoUrl: tenant.logoUrl,
+      about: null,
+      theme: BRAND_THEME,
+    },
+    clientProfile: DEFAULT_CLIENT_PROFILE,
+    features: DEFAULT_FEATURES,
+    expenses: [],
+    messagingSettings: DEFAULT_MESSAGING_SETTINGS,
+    messageLog: [],
+    receiptSettings: { businessType: 'exempt' },
+    confirmations: [],
+    marketingConsents: {},
+  }
+}
+
 // The full demo dataset, built fresh each call so seed dates are relative to *now* — used on a
 // first visit, when the saved data is missing or corrupt, and by "Reset demo data".
 // eslint-disable-next-line react-refresh/only-export-components
-export function buildSeedState() {
+export function buildSeedState(tenant = null) {
+  if (tenant) return buildTenantSeedState(tenant)
   const history = buildSeedHistory({ services: INITIAL_SERVICES, staff: STAFF })
   return {
     appointments: [...history.bookings, ...initialAppointments()].map((a) => withBookingDefaults(a, INITIAL_SERVICES)),
@@ -312,10 +356,12 @@ function initialsFromName(name) {
     .join('')
 }
 
-export function DataProvider({ children }) {
+export function DataProvider({ children, tenant = null }) {
+  // A business demo keeps its data under its own key (see lib/tenant.js).
+  const storageKey = tenant ? STORAGE_KEY + tenant.dataKeySuffix : STORAGE_KEY
   // Loaded once: the saved data from localStorage, or a fresh demo seed if there is none or it's
   // unusable (see lib/persistence.js).
-  const [initial] = useState(() => loadState(buildSeedState()).state)
+  const [initial] = useState(() => loadState(buildSeedState(tenant), undefined, storageKey).state)
   const [appointments, setAppointments] = useState(initial.appointments)
   const [gallery, setGallery] = useState(initial.gallery)
   const [staffList, setStaffList] = useState(initial.staffList)
@@ -364,15 +410,15 @@ export function DataProvider({ children }) {
   // Save after any change to a persisted slice. A failed write (quota, blocked storage) is
   // ignored: the session keeps working from memory.
   useEffect(() => {
-    saveState(persisted)
+    saveState(persisted, undefined, storageKey)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, Object.values(persisted))
 
   // Wipes the saved data and puts every slice back to a fresh demo seed. Returns the new state
   // so pages holding local copies (Settings' form) can resync.
   const resetDemoData = () => {
-    clearState()
-    const seed = buildSeedState()
+    clearState(undefined, storageKey)
+    const seed = buildSeedState(tenant)
     setAppointments(seed.appointments)
     setGallery(seed.gallery)
     setStaffList(seed.staffList)
@@ -395,17 +441,30 @@ export function DataProvider({ children }) {
     return seed
   }
 
+  // A business demo's name follows the current language (nameI18n) until the owner renames it.
+  const shownSettings = businessSettings.nameI18n?.[lang]
+    ? { ...businessSettings, name: businessSettings.nameI18n[lang] }
+    : businessSettings
+
   // Applied on <html> (not a nested div) so CSS variables reach modals rendered via
   // createPortal(..., document.body) too, not just the React tree under this provider.
+  // The brand theme sets its variables inline, which wins over the preset blocks in index.css.
   useEffect(() => {
-    document.documentElement.setAttribute('data-theme', businessSettings.theme || 'classic')
-  }, [businessSettings.theme])
+    const root = document.documentElement
+    const brandVars = businessSettings.theme === BRAND_THEME ? tenant?.palette?.vars : null
+    root.setAttribute('data-theme', brandVars ? BRAND_THEME : businessSettings.theme || 'classic')
+    if (!brandVars) return
+    for (const [name, value] of Object.entries(brandVars)) root.style.setProperty(name, value)
+    return () => {
+      for (const name of Object.keys(brandVars)) root.style.removeProperty(name)
+    }
+  }, [businessSettings.theme, tenant])
 
   // Browser tab title lives outside the React tree (set once in index.html at build time),
   // so it needs its own sync whenever the salon name changes.
   useEffect(() => {
-    document.title = businessSettings.name || 'Nexus Booking'
-  }, [businessSettings.name])
+    document.title = shownSettings.name || 'Nexus Booking'
+  }, [shownSettings.name])
 
   // Booking draft (multi-step client flow). staffId starts `undefined` (not yet
   // touched) rather than `null`, since `null` is itself a valid explicit choice
@@ -425,7 +484,7 @@ export function DataProvider({ children }) {
   const renderMessage = (kind, appt) => {
     const svc = services.find((s) => s.id === appt.serviceId)
     const serviceLabel = svc ? (svc.nameKey ? t(svc.nameKey) : svc.name || '') : ''
-    return renderBookingMessage(kind, bookingMessageVars({ appointment: appt, businessName: businessSettings.name, serviceLabel, lang }), t)
+    return renderBookingMessage(kind, bookingMessageVars({ appointment: appt, businessName: shownSettings.name, serviceLabel, lang }), t)
   }
 
   const logMessage = (entry) =>
@@ -459,7 +518,8 @@ export function DataProvider({ children }) {
     const slot = { date: draft.date, time: draft.time, durationMinutes, bookings: appointments }
     let staffId = draft.staffId ?? null
     let autoAssigned = false
-    if (features.staffAvailability !== false) {
+    // With no staff list (a business demo whose file names no staff) there is one shared calendar.
+    if (features.staffAvailability !== false && staffList.length > 0) {
       if (!staffId) {
         const free = freeStaffForSlot({ ...slot, staffIds: staffList.map((s) => s.id) })
         if (!free.length) return null
@@ -632,7 +692,14 @@ export function DataProvider({ children }) {
   const toggleDayLock = (dayIndex) =>
     setPerDayHours((prev) => ({ ...prev, [dayIndex]: { ...prev[dayIndex], locked: !prev[dayIndex].locked } }))
 
-  const updateBusinessSettings = (patch) => setBusinessSettings((prev) => ({ ...prev, ...patch }))
+  // Settings saves its whole form (which includes nameI18n). A name that differs from the one
+  // shown is a rename by the owner: from then on that name is used in every language.
+  const updateBusinessSettings = (patch) =>
+    setBusinessSettings((prev) => {
+      const next = { ...prev, ...patch }
+      if (next.nameI18n && 'name' in patch && patch.name !== next.nameI18n[lang]) delete next.nameI18n
+      return next
+    })
   const updateClientProfile = (patch) => setClientProfile((prev) => ({ ...prev, ...patch }))
 
   const getStaffById = (id) => staffList.find((s) => s.id === id)
@@ -641,6 +708,8 @@ export function DataProvider({ children }) {
   const isFeatureOn = (key) => features[key] !== false
 
   const value = {
+    // The business demo being shown (src/tenants), or null for the regular app.
+    tenant,
     appointments,
     gallery,
     staffList,
@@ -650,7 +719,7 @@ export function DataProvider({ children }) {
     offers,
     waitlist,
     perDayHours,
-    businessSettings,
+    businessSettings: shownSettings,
     clientProfile,
     draft,
     features,

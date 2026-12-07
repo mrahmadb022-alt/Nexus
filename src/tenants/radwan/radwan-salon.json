@@ -1,0 +1,82 @@
+{
+  "businessName": {
+    "ar": "صالون رضوان",
+    "he": "מספרת רדואן",
+    "en": "Radwan Salon"
+  },
+  "businessType": "barber",
+  "established": 2022,
+  "phone": "+972543488076",
+  "whatsapp": "972543488076",
+  "logo": "radwan-logo.webp",
+  "defaultLanguage": "ar",
+  "theme": {
+    "background": "#0B0B0B",
+    "primary": "#D8B572",
+    "text": "#F5EBD7"
+  },
+  "services": [
+    {
+      "id": "haircut",
+      "name": {
+        "ar": "قصة شعر",
+        "he": "תספורת",
+        "en": "Haircut"
+      },
+      "durationMinutes": 30,
+      "price": 50
+    },
+    {
+      "id": "beard",
+      "name": {
+        "ar": "تحديد لحية",
+        "he": "עיצוב זקן",
+        "en": "Beard trim"
+      },
+      "durationMinutes": 20,
+      "price": 30
+    },
+    {
+      "id": "combo",
+      "name": {
+        "ar": "شعر ولحية",
+        "he": "תספורת וזקן",
+        "en": "Haircut and beard"
+      },
+      "durationMinutes": 45,
+      "price": 70
+    }
+  ],
+  "currency": "ILS",
+  "workingHours": {
+    "sunday": {
+      "open": "10:00",
+      "close": "20:00"
+    },
+    "tuesday": {
+      "open": "10:00",
+      "close": "20:00"
+    },
+    "wednesday": {
+      "open": "10:00",
+      "close": "20:00"
+    },
+    "thursday": {
+      "open": "10:00",
+      "close": "20:00"
+    },
+    "friday": {
+      "open": "10:00",
+      "close": "20:00"
+    },
+    "saturday": {
+      "open": "10:00",
+      "close": "20:00"
+    },
+    "monday": null
+  },
+  "isSampleData": {
+    "services": true,
+    "workingHours": true
+  }
+}
